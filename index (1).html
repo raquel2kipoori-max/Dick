@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>خوش اومدی!</title>
+<meta name="claude:search" content="یک صفحه خوش‌آمدگویی شوخ و بامزه به فارسی. بازدیدکننده اسمش را می‌نویسد و صفحه بر اساس اسم یک جمله خوش‌آمد طنز و سربه‌سر‌گذار نشانش می‌دهد. شبیه سایت‌های سرگرمی و شوخی. ظاهر تیره و نئونی به سبک گیمری دارد.">
+<style>
+:root{--bg:#0a0a14;--card:#12121f;--text:#e8f0ff;--muted:#8a93b8;--accent:#00f0ff;--accent2:#ff2bd6;--accent-text:#05050a;--border:#2a2a4a;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+/* neon gaming theme is dark in both modes */
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 20% 15%,rgba(255,43,214,.22),transparent 45%),radial-gradient(circle at 80% 85%,rgba(0,240,255,.2),transparent 45%),var(--bg);color:var(--text);font-family:Vazirmatn,Tahoma,"Segoe UI",sans-serif;padding:20px}
+.card{width:100%;max-width:420px;background:var(--card);border:2px solid var(--accent);border-radius:20px;padding:28px 22px;text-align:center;box-shadow:0 0 18px rgba(0,240,255,.5),0 0 50px rgba(255,43,214,.25),inset 0 0 20px rgba(0,240,255,.08)}
+.emoji{font-size:56px;margin-bottom:8px}
+.emoji:empty{display:none}
+h1{margin:0 0 6px;font-size:26px;color:var(--accent);text-shadow:0 0 8px var(--accent),0 0 22px var(--accent)}
+p.sub{margin:0 0 20px;color:var(--muted)}
+input{width:100%;padding:14px 16px;font:inherit;font-size:18px;border-radius:14px;border:2px solid var(--border);background:var(--bg);color:var(--text);text-align:center}
+input:focus{outline:none;border-color:var(--accent2);box-shadow:0 0 14px var(--accent2)}
+button{margin-top:12px;width:100%;padding:14px;font:inherit;font-size:18px;font-weight:bold;border:0;border-radius:14px;background:linear-gradient(90deg,var(--accent),var(--accent2));color:var(--accent-text);cursor:pointer;box-shadow:0 0 16px rgba(255,43,214,.6)}
+button:active{transform:scale(.97)}
+#out{margin-top:22px;font-size:22px;line-height:1.8;min-height:40px;font-weight:bold;color:var(--accent2);text-shadow:0 0 10px rgba(255,43,214,.7)}
+.pop{animation:pop .35s ease}
+@keyframes pop{from{transform:scale(.8);opacity:0}to{transform:scale(1);opacity:1}}
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="emoji" id="emoji"></div>
+  <h1>خوش اومدی!</h1>
+  <p class="sub">اسمت زود تند سریع بنویس!</p>
+  <input id="name" type="text" placeholder="اسمت چیه؟" autocomplete="off" maxlength="30">
+  <button id="go">برو بریم</button>
+  <div id="out" aria-live="polite"></div>
+</div>
+<script>
+(function(){
+  var special = [
+    {k:["ممد","محمد"], e:"😏", t:["کس عمت {n} جان"]},
+    {k:["ترانه","تارا"], e:"😭", t:["مامییی منن قربونت برم منننن 😭♥️"]},
+    {k:["دیانا","دیا"], e:"💃", t:["نرقص الان باز زلزله میاد"]},
+    {k:["سینا"], e:"😏", t:["تو میتونی کیرمو بخوری (چسم باهات)"]},
+    {k:["رضا"], e:"", t:["درتو بزار"]},
+    {k:["امیر"], e:"", t:["کون خمیریت بخورم"]},
+    {k:["سردار"], e:"", t:["کیرت دهن سینا"]},
+    {k:["تارخ"], e:"", t:["شیر مرد 🔥❤️"]},
+    {k:["بهار"], e:"", t:["شمارو نمی‌شناسم میتونی بعدا بیای"]},
+    {k:["علی","امیرعلی","علیرضا"], e:"🦁", t:["{n} آقا! شیر بیشه اومد، حالا بشین سر جات و ادا درنیار!","سلام {n}! کجا بودی تا حالا مرد حسابی؟ چایی تموم شده، برو خودت بذار!"]},
+    {k:["حسین","حسن","سجاد","احمد","سعید","مجید","پوریا","آرش"], e:"🤪", t:["{n} جان خوش اومدی! امیدوارم باز هم مثل همیشه دیر نکرده باشی!","به به {n}! مهمون ناخونده تشریف آوردن. بیا تو، بیا تو، ولی اینجا بوفه نیست!","سلام {n}! خوش اومدی، فقط یه چیز: پات رو کج نذار، فرش تازه شسته‌ایم!"]},
+    {k:["سارا","مریم","زهرا","فاطمه","نگار","ندا","نازنین","الهام","مینا","پریسا","سمیرا","نرگس"], e:"💃", t:["{n} خانم خوش اومدی! تاج‌محل اومد تو سایت، همه بلند شن!","به به {n} جون! سایتمون نورانی شد، ولی لطفاً زیاد عکس نگیر، حافظه‌مون پره!","سلام {n}! خوش اومدی، فقط اسم قشنگت از سایتمون قشنگ‌تره!"]}
+  ];
+  var generic = [
+    "{n} جان خوش اومدی! بیا تو، پاتو بذار رو چشمم ولی نه خیلی محکم!",
+    "به به {n}! بالاخره اومدی. ما همه‌مون یه ساعته دلتنگت بودیم!",
+    "سلام {n}! خوش اومدی، ولی این اولین باره که میای یا قبلاً هم اومده بودی و یادم رفته؟",
+    "{n}، خوش اومدی! بیا تو ببینم، کون لقت بسیک بیرون، چقدر دیر کردی!",
+    "به به {n} خان! تو دیگه کدوم خری هستی که اومدی اینجا؟ بیا بشین، خوش اومدی!",
+    "{n}، خوش اومدی! چایی دم کشیده، خودت بریز، ما نوکر باباتم نیستیم!"
+  ];
+  var generic_emoji = ["🎉","🥳","😎","🤩"];
+  var input = document.getElementById("name"), out = document.getElementById("out"), emoji = document.getElementById("emoji"), btn = document.getElementById("go");
+  function pick(a){return a[Math.floor(Math.random()*a.length)]}
+  function norm(s){return s.trim().replace(/ي/g,"ی").replace(/ك/g,"ك".replace("ك","ک"))}
+  function show(){
+    var n = norm(input.value);
+    if(!n){out.textContent="اسمتو ننوشتی که! نکنه از ما خجالت می‌کشی؟";return}
+    var exempt = ["ترانه","تارا"].indexOf(n.split(/\s+/)[0])>-1;
+    var used = false;
+    try{ used = localStorage.getItem("welcomed")==="1"; }catch(e){}
+    if(used && !exempt){ out.textContent="برگرد تو کونت"; out.classList.remove("pop"); void out.offsetWidth; out.classList.add("pop"); return; }
+    if(!exempt){ try{ localStorage.setItem("welcomed","1"); }catch(e){} }
+    var hit = null;
+    for(var i=0;i<special.length && !hit;i++){ if(["علی","حسین","سارا"].indexOf(special[i].k[0])>-1) continue; if(special[i].k.indexOf(n)>-1 || special[i].k.indexOf(n.split(/\s+/)[0])>-1) hit = special[i]; }
+    var msg, em;
+    if(hit){ msg = pick(hit.t); em = hit.e; }
+    else { msg = "هنوز صمیمی نشدیم برو فردا بیا"; em = pick(generic_emoji); }
+    out.textContent = msg.replace(/\{n\}/g, n);
+    emoji.textContent = "";
+    out.classList.remove("pop"); void out.offsetWidth; out.classList.add("pop");
+  }
+  btn.addEventListener("click", show);
+  input.addEventListener("keydown", function(e){ if(e.key==="Enter") show(); });
+})();
+</script>
+</body>
+</html>
